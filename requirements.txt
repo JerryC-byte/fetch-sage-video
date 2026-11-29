@@ -1,0 +1,7 @@
+# Universal video downloader MVP
+fastapi
+uvicorn[standard]
+yt-dlp
+imageio-ffmpeg  # fallback source of a static ffmpeg binary when none is installed
+httpx
+pytest

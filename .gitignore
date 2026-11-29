@@ -1,0 +1,8 @@
+.venv/
+bin/
+downloads/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ffmpeg_tmp/
+.zcode/

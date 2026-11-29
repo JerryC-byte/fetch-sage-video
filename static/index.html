@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>万能取件 · 视频下载</title>
+  <meta name="description" content="粘贴链接，把各平台视频下载到本地。手机和电脑都能用。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='4'%20fill='%23FFCF3F'/%3E%3Cpath%20d='M11%209l12%207-12%207z'%20fill='%23191919'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=mvp1">
+</head>
+<body>
+  <div class="tape" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="mast">
+      <div class="brand">
+        <h1>万能取件</h1>
+        <p class="tagline">粘贴链接，视频送到手上</p>
+      </div>
+      <p class="mast-meta mono">内核 yt-dlp</p>
+    </header>
+
+    <main>
+      <section class="counter" aria-label="新建下载">
+        <form id="parseForm" novalidate>
+          <label class="field-label" for="url">视频链接</label>
+          <div class="url-row">
+            <input id="url" name="url" type="url" inputmode="url" autocomplete="off"
+                   spellcheck="false" placeholder="粘贴任意平台的视频链接" required>
+            <button type="button" id="pasteBtn" class="btn ghost">粘贴</button>
+          </div>
+          <p class="error-line" id="parseError" hidden></p>
+
+          <fieldset class="presets">
+            <legend>画质</legend>
+            <label class="preset"><input type="radio" name="preset" value="best" checked><span>最佳画质</span></label>
+            <label class="preset"><input type="radio" name="preset" value="1080p"><span>≤1080p</span></label>
+            <label class="preset"><input type="radio" name="preset" value="720p"><span>≤720p</span></label>
+            <label class="preset"><input type="radio" name="preset" value="audio"><span>仅音频</span></label>
+          </fieldset>
+
+          <button type="submit" class="btn primary lg" id="parseBtn">识别链接</button>
+        </form>
+
+        <div class="preview" id="preview" hidden></div>
+      </section>
+
+      <section class="manifest" aria-label="下载列表">
+        <div class="manifest-head">
+          <h2>运单</h2>
+          <span class="mono muted" id="taskCount"></span>
+        </div>
+        <div class="empty" id="empty">还没有运单。粘贴一个视频链接试试。</div>
+        <ul class="tasks" id="taskList" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p id="lanHint" hidden>手机上用：同一 Wi-Fi 打开 <span class="mono" id="lanUrl"></span></p>
+      <p id="proxyHint"></p>
+      <p>文件在服务器只保留 30 分钟，请及时保存。</p>
+    </footer>
+  </div>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js?v=mvp2"></script>
+</body>
+</html>
